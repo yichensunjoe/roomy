@@ -1,33 +1,26 @@
-# Contributing to Roomy
+# Contributing to Roomy for Mac
 
-Thanks for wanting to help. Roomy deletes files on people's PCs, so every change has to be one a person has read, run and understood.
+Roomy's top priority is **safety**: people trust it with their disk, so every cache path and cleanup rule must be verifiable and conservative.
 
-## Before you open a pull request
+## Principles
 
-- **Bug fixes:** go ahead and open a PR.
-- **Translations:** Roomy has five languages and **isn't taking new ones right now**. Fixes to the existing ones (English, Русский, 简体中文, Tiếng Việt, Português) are welcome.
-- **Anything else** (new features, refactors, performance tweaks, "cleanups"): open an [issue](https://github.com/krezio/roomy/issues) first and wait for a yes. Unrequested changes in these areas will usually be closed.
-- **Keep it small.** One fix or feature per PR. Large PRs that touch many unrelated things are hard to review safely and will be closed.
+1. **Read-only by default**: Scanning must never write, move, or delete anything.
+2. **Never delete irreplaceable user data**: Any folder that could contain chat history, logins, bookmarks, save games, local AI models, virtual machines, or project documents does not belong in `Safe`.
+3. **Zero external packages**: Roomy builds with standard macOS system frameworks (`Foundation`, `Darwin`, `AppKit`, `SwiftUI`, `CoreGraphics`, `IOKit`, `UserNotifications`) and Swift Package Manager.
 
-## What every pull request needs
+## Local Development
 
-- **You ran it.** Build Roomy and use the part you changed on a real Windows PC, not just the tests.
-- **The tests pass:** `dotnet test tests/Roomy.Tests -c Release`.
-- **An honest description.** Say what you changed, why, and exactly what you checked. If something changes behavior, say so plainly, even if it's small.
-- **No changes to what gets deleted** (cleanup targets, guards, the junction and protected-folder checks) without an issue discussing it first.
+```bash
+# 1. Run all safety & unit tests
+swift test
 
-AI tools are fine to use, but you're responsible for every line. PRs that look generated and untested, or whose description doesn't match the code, will be closed without a detailed review.
+# 2. Test UI in demo mode or against your Mac
+swift run Roomy --demo
+swift run Roomy
 
-## Translations
+# 3. Package & run 6-point verification
+./scripts/bundle.sh
+./scripts/verify-install.sh dist/Roomy.app
+```
 
-New languages are paused for now: every new piece of text has to be translated into each one, so more languages slow everything else down. Corrections to the existing translations are welcome.
-
-All text lives in `src/Roomy/Localization/strings.json`. To fix a translation, edit that one file and see [the localization guide](src/Roomy/Localization/README.md).
-
-## Reporting bugs
-
-Use the [issue templates](https://github.com/krezio/roomy/issues/new/choose). If Roomy crashed, attach `%LOCALAPPDATA%\Roomy\crash.log`.
-
-## Security issues
-
-If you find something that could make Roomy delete the wrong files, please describe it in an issue with steps to reproduce. See [#4](https://github.com/krezio/roomy/issues/4) for a great example.
+Before opening a pull request that adds a new app cache path, verify on a real Mac that deleting that folder does **not** sign the user out, erase preferences, or delete user-created content.

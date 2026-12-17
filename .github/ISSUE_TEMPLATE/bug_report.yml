@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in Roomy didn't work the way it should
+description: Something in Roomy for Mac didn't work as expected
 labels: [bug]
 body:
   - type: textarea
     id: what
     attributes:
       label: What happened?
-      description: What did you do, and what went wrong?
+      description: What did you click or run, and what went wrong?
     validations:
       required: true
   - type: textarea
@@ -17,31 +17,29 @@ body:
     id: version
     attributes:
       label: Roomy version
-      description: Shown at the bottom of the Settings window.
-      placeholder: "0.1.2"
+      description: Shown at the bottom of the Settings sheet.
+      placeholder: "0.2.0"
     validations:
       required: true
   - type: dropdown
-    id: windows
+    id: macos
     attributes:
-      label: Windows version
+      label: macOS version
       options:
-        - Windows 11
-        - Windows 10
+        - macOS 15 Sequoia / newer
+        - macOS 14 Sonoma
         - Other
     validations:
       required: true
   - type: dropdown
-    id: install
+    id: chip
     attributes:
-      label: How did you install Roomy?
+      label: Mac chip
       options:
-        - Installer (Roomy-Setup.exe)
-        - Portable (Roomy-portable.exe)
-        - Microsoft Store
-        - Built from source
+        - Apple Silicon (M1 / M2 / M3 / M4 / M5)
+        - Intel
   - type: textarea
     id: extra
     attributes:
-      label: Anything else?
-      description: Screenshots help a lot. Please don't share file paths that contain personal information.
+      label: Additional context
+      description: Attach ~/Library/Logs/Roomy/crash.log or screenshots if helpful (redact personal paths first).

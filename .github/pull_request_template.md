@@ -1,12 +1,10 @@
 ## What this changes and why
 
-<!-- Link the issue this fixes or that approved it, e.g. "Fixes #12". Features and refactors need an approved issue first: see CONTRIBUTING.md. -->
+<!-- Link the issue this fixes or describes the change. -->
 
-## What I checked
+## Verification on macOS
 
-<!-- Be specific. What did you click, scan or clean, and what happened? -->
-
-- [ ] I built Roomy and used the part I changed on a real Windows PC
-- [ ] `dotnet test tests/Roomy.Tests -c Release` passes
-- [ ] This doesn't change what gets deleted, or that was agreed in an issue first
-- [ ] If anything behaves differently now, I've described it above
+- [ ] Built and tested on a real Mac (`swift build` / `./scripts/bundle.sh`)
+- [ ] `swift test` passes (all safety & symlink tests green)
+- [ ] `./scripts/verify-install.sh dist/Roomy.app` passes
+- [ ] Confirmed no user data, logins, chat history, or protected folders can be touched

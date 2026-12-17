@@ -1,31 +1,31 @@
-name: Suggest something to clean
-description: A cache or junk folder Roomy should know about
+name: Suggest a macOS cache location
+description: A macOS cache or junk folder Roomy should scan
 labels: [enhancement]
 body:
   - type: input
     id: app
     attributes:
-      label: App or feature
-      placeholder: "e.g. Spotify, Adobe Premiere, Epic Games Launcher"
+      label: App or developer tool
+      placeholder: "e.g. Xcode, WeChat, Arc, Homebrew, Blender"
     validations:
       required: true
   - type: input
     id: path
     attributes:
-      label: Folder location
-      description: Use environment variables instead of your user name where you can.
-      placeholder: "%LOCALAPPDATA%\Example\Cache"
+      label: Folder path on macOS
+      description: Use ~ instead of your username.
+      placeholder: "~/Library/Caches/com.example.app"
     validations:
       required: true
   - type: textarea
     id: safe
     attributes:
-      label: Why is it safe to delete?
-      description: Does the app rebuild it automatically? Would anything be lost (downloads, settings, logins)?
+      label: Why is it safe to clean?
+      description: Does the app rebuild it automatically? Confirm logins, chat history, and offline user data live elsewhere.
     validations:
       required: true
   - type: input
     id: size
     attributes:
       label: Typical size
-      placeholder: "e.g. 2–5 GB"
+      placeholder: "e.g. 2–10 GB"
